@@ -103,7 +103,7 @@ Before starting, be aware of these critical issues:
 
 1. **Always purge old drivers completely** - Partial removals cause conflicts
 2. **Use CUDA 12.8 or newer** - Earlier versions don't support Blackwell
-3. **Pin NCCL version** - vLLM requires `nvidia-nccl-cu12==2.27.3` for multi-GPU
+3. **Pin NCCL version** - vLLM requires `nvidia-nccl-cu12==2.27.3` for multi-GPU. There are known bugs with earlier versions.
 4. **Match PyTorch to CUDA** - Mismatched versions won't recognize `sm_120`
 5. **Use virtual environments** - System Python conflicts are hard to debug
 
