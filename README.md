@@ -21,10 +21,9 @@ sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt-get update
 sudo apt-get -y install cuda-toolkit-12-8
 
-# 2. Install NVIDIA driver (choose one)
-sudo apt-get install -y cuda-drivers   # proprietary (recommended)
-# or
-sudo apt-get install -y nvidia-open    # open kernel modules
+# 2. Install NVIDIA driver (open-source required for Blackwell)
+# sudo apt-get install -y cuda-drivers   # proprietary (not supported for Blackwell)
+sudo apt-get install -y nvidia-open    # open kernel modules (required)
 sudo reboot
 
 # 3. Python environment
@@ -140,13 +139,10 @@ sudo apt-get -y install cuda-toolkit-12-8
 
 ### Step 2: Install NVIDIA Drivers
 
-Choose between proprietary (recommended) or open-source drivers:
+**Note:** Blackwell GPUs **require** open-source kernel modules. Proprietary drivers do not work with this architecture.
 
 ```bash
-# Option A: Proprietary drivers (recommended for stability)
-sudo apt-get install -y cuda-drivers
-
-# Option B: Open-source kernel modules
+# Install open-source kernel modules (required)
 sudo apt-get install -y nvidia-open
 ```
 
